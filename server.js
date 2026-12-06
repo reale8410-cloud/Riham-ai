@@ -16,6 +16,4 @@ app.post('/api/roast',async(req,res)=>{try{
  const reply=data?.candidates?.[0]?.content?.parts?.map(p=>p.text||'').join('').trim(); if(!reply)return res.status(502).json({error:'Gemini returned an empty response.'}); res.json({reply});
  }catch(e){res.status(500).json({error:'Proxy request failed',detail:e.message})}});
 const __dirname=path.dirname(fileURLToPath(import.meta.url));
-app.use(express.static(path.join(__dirname,'dist')));
-app.get('*',(req,res)=>res.sendFile(path.join(__dirname,'dist','index.html')));
 app.listen(process.env.PORT||3000,'0.0.0.0',()=>console.log('ULTO AI server listening'));
